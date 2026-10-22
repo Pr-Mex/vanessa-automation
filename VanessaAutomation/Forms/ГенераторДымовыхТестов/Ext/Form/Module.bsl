@@ -4625,16 +4625,9 @@
 		|				Then I raise ""Failed to copy an existing item " + ПредставлениеОбъекта  + """ exception" + "
 		|			If current form name is ""ErrorWindow"" Then
 		|				Then I raise ""Failed to copy an existing item " + ПредставлениеОбъекта  + """ exception" + "
-		|			And I save form header as 'ЗаголовокФормы'  variable
-		|
-		|		* Save a new item
-		|			Then '$ЗаголовокФормы$' window is opened
-		|			If '" + КнопкаЗаписать + "'attribute is present on the form Then
-		|				And I click the button named '" + КнопкаЗаписать + "'
-		|				If the warning is displayed then
-		|					Then I raise ""Failed to save new item " + ПредставлениеОбъекта + """ exception" + "
-		|				If current form name is ""ErrorWindow"" Then
-		|					Then I raise ""Failed to save new item " + ПредставлениеОбъекта + """ exception");
+		|			And I save form header as 'ЗаголовокФормы'  variable" + Символы.ПС
+		+ ТекстНажатияКнопки("en", "Save a new item", КнопкаЗаписать,
+			"Failed to save new item " + ПредставлениеОбъекта));
 	КонецЕсли;
 	
 КонецПроцедуры
