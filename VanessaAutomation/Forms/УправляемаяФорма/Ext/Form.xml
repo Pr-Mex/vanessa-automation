@@ -15191,7 +15191,22 @@ Katalogen måste finnas i förväg. I lägen där synkrona anrop är förbjudna 
 																						</xr:Item>
 																					</ChoiceList>
 																					<ContextMenu name="ДымовыеТестыЯзыкШаговКонтекстноеМеню" id="3981"/>
-																					<ExtendedTooltip name="ДымовыеТестыЯзыкШаговРасширеннаяПодсказка" id="3982"/>
+																					<ExtendedTooltip name="ДымовыеТестыЯзыкШаговРасширеннаяПодсказка" id="3982">
+																						<Title formatted="false">
+																							<v8:item>
+																								<v8:lang>ru</v8:lang>
+																								<v8:content>Язык шагов сгенерированных feature-файлов: ru (по умолчанию) или en.</v8:content>
+																							</v8:item>
+																							<v8:item>
+																								<v8:lang>en</v8:lang>
+																								<v8:content>Step language of the generated feature files: ru (default) or en.</v8:content>
+																							</v8:item>
+																							<v8:item>
+																								<v8:lang>sv</v8:lang>
+																								<v8:content>Stegspråk för de genererade feature-filerna: ru (standard) eller en.</v8:content>
+																							</v8:item>
+																						</Title>
+																					</ExtendedTooltip>
 																				</RadioButtonField>
 																			</ChildItems>
 																		</UsualGroup>
@@ -15337,15 +15352,15 @@ Katalogen måste finnas i förväg. I lägen där synkrona anrop är förbjudna 
 																				<Title formatted="false">
 																					<v8:item>
 																						<v8:lang>ru</v8:lang>
-																						<v8:content>При включении данного флага в формировании feature-файлов расширенных действий будут участвовать только объекты, для которых в текущей информационной базе существует хотя бы один не помеченный на удаление элемент.</v8:content>
+																						<v8:content>Если установлен, сценарии записи, копирования, ввода на основании и печати формируются только для объектов, у которых в информационной базе есть хотя бы один подходящий элемент (не помеченный на удаление, не предопределенный, у проводимых документов - проведенный). Сценарии открытия форм формируются для всех объектов.</v8:content>
 																					</v8:item>
 																					<v8:item>
 																						<v8:lang>en</v8:lang>
-																						<v8:content>When this flag is enabled, only objects for which there is at least one element not marked for deletion in the current infobase will participate in the generation of feature files of extended actions.</v8:content>
+																						<v8:content>If set, save, copy, generate and print scenarios are created only for objects that have at least one suitable element in the infobase (not marked for deletion, not predefined, posted for posted documents). Form opening scenarios are created for all objects.</v8:content>
 																					</v8:item>
 																					<v8:item>
 																						<v8:lang>sv</v8:lang>
-																						<v8:content>När denna flagga är aktiverad deltar bara objekt för vilka det finns minst ett element som inte är markerat för radering i den aktuella informationsbasen i genereringen av feature-filer för utökade åtgärder.</v8:content>
+																						<v8:content>Om den är markerad skapas scenarier för sparande, kopiering, inmatning på grundval och utskrift bara för objekt som har minst ett lämpligt element i informationsbasen (inte markerat för radering, inte fördefinierat, bokfört för bokförda dokument). Scenarier för att öppna formulär skapas för alla objekt.</v8:content>
 																					</v8:item>
 																				</Title>
 																			</ExtendedTooltip>
@@ -15360,15 +15375,15 @@ Katalogen måste finnas i förväg. I lägen där synkrona anrop är förbjudna 
 																				<Title formatted="true">
 																					<v8:item>
 																						<v8:lang>ru</v8:lang>
-																						<v8:content>При включении данного флага в формировании feature-файлов будут участвовать только объекты измененные относительно конфигурации поставщика. Для построения отчета о сравнении конфигураций будет &lt;b&gt;запущен конфигуратор&lt;/&gt; текущей информационной базы с &lt;b&gt;текущим пользователем&lt;/&gt; и &lt;b&gt;пустым паролем&lt;/&gt;. </v8:content>
+																						<v8:content>При включении данного флага в формировании feature-файлов будут участвовать только объекты измененные относительно конфигурации поставщика. Для построения отчета о сравнении конфигураций будет &lt;b&gt;запущен конфигуратор&lt;/&gt; текущей информационной базы с &lt;b&gt;текущим пользователем&lt;/&gt; и &lt;b&gt;пустым паролем&lt;/&gt;. Отбор применяется и на закладке «Формирование сценариев по метаданным».</v8:content>
 																					</v8:item>
 																					<v8:item>
 																						<v8:lang>en</v8:lang>
-																						<v8:content>When this flag is enabled, only objects changed relative to the provider configuration will participate in the generation of feature files. To build a report on comparing configurations, the current infobase &lt;b&gt;configurator&lt;/&gt; will be launched with the &lt;b&gt;current user&lt;/&gt; and an &lt;b&gt;empty password&lt;/&gt;.</v8:content>
+																						<v8:content>When this flag is enabled, only objects changed relative to the provider configuration will participate in the generation of feature files. To build a report on comparing configurations, the current infobase &lt;b&gt;configurator&lt;/&gt; will be launched with the &lt;b&gt;current user&lt;/&gt; and an &lt;b&gt;empty password&lt;/&gt;. The filter also applies on the &quot;Generating scenarios from metadata&quot; tab.</v8:content>
 																					</v8:item>
 																					<v8:item>
 																						<v8:lang>sv</v8:lang>
-																						<v8:content>När denna flagga är aktiverad kommer bara objekt som ändrats relativt leverantörskonfigurationen att delta i genereringen av feature-filer. För att bygga en rapport om konfigurationsjämförelse kommer den aktuella informationsbasens &lt;b&gt;konfigurator&lt;/&gt; att startas med den &lt;b&gt;aktuella användaren&lt;/&gt; och ett &lt;b&gt;tomt lösenord&lt;/&gt;.</v8:content>
+																						<v8:content>När denna flagga är aktiverad kommer bara objekt som ändrats relativt leverantörskonfigurationen att delta i genereringen av feature-filer. För att bygga en rapport om konfigurationsjämförelse kommer den aktuella informationsbasens &lt;b&gt;konfigurator&lt;/&gt; att startas med den &lt;b&gt;aktuella användaren&lt;/&gt; och ett &lt;b&gt;tomt lösenord&lt;/&gt;. Filtret gäller även på fliken «Genererar scenarier från metadata».</v8:content>
 																					</v8:item>
 																				</Title>
 																			</ExtendedTooltip>
