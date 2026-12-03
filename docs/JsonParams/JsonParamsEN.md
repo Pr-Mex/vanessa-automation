@@ -106,7 +106,7 @@ A structure that will contain key and value pairs. This structure will be loaded
          The directory where the final feature files will be written.
 
       * **SmokeTestsDirectoryFileExceptions**:
-         The directory in which text files with exception objects are stored. For each type of metadata object or event there must be a separate file ("Directories", "Documents", etc.).
+         The directory in which text files with exception objects are stored. A file name starts with the metadata kind ("Catalogs", "Documents", etc., or the Russian kind name); a kind may have several files. Line format is described in docs/Smoke/Smoke.md.
 
       * **SmokeTestsPathToFileSettingsScripts**:
          Path to the script configuration file (the configuration file can be created on the "Script Settings" tab in the "Smoke Test Generator" window).
