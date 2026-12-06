@@ -123,6 +123,15 @@
 		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "only_visible"
 
 	@mcp-validation
+	Сценарий: find_form_elements отвергает небулево compact
+		Когда я вызываю MCP-инструмент "find_form_elements" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| search_string | * |
+			| compact | maybe |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "compact"
+
+	@mcp-validation
 	Сценарий: execute_form_actions требует ровно один источник
 		Когда я вызываю MCP-инструмент "execute_form_actions" в режиме "Выполнить"
 		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
