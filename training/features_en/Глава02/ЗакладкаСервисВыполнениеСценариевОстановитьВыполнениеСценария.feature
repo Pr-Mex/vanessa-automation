@@ -34,7 +34,12 @@
 			| 'Name'                                       |
 			| 'ПоказыватьОкноОстановкиВыполненияСценария' |
 	
-* That's it, move on to the next lesson of the interactive help.
+	* If the value of "Maximum number of failed scenarios" is greater than zero, script execution stops when the specified number of failed scenarios is reached. Value 0 disables the setting.
+		И я делаю подсветку нескольких элементов VA с их заголовком "Maximum number of failed scenarios" UI Automation
+			| 'Name' |
+			| 'МаксимальноеКоличествоУпавшихСценариев' |
+
+	* That's it, move on to the next lesson of the interactive help.
 
 
 
