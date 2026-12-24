@@ -376,7 +376,7 @@
 		| Фича                                | Файлов | Сценариев | Подготовок |
 		| Allure/SkipContext01-Default        | 8      | 4         | 4          |
 		| Allure/SkipContext02-One            | 5      | 3         | 2          |
-		| Allure/SkipContext03-Several        | 6      | 5         | 1          |
+		| Allure/SkipContext03-Several        | 8      | 6         | 2          |
 		| Allure/SkipContext04-Feature        | 3      | 3         | 0          |
 		| Allure/SkipContext05-NoBackground   | 1      | 1         | 0          |
 
