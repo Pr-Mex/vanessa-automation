@@ -26,5 +26,190 @@ var e,t,n,s=Object.defineProperty,r=e=>{throw TypeError(e)},i=(e,t,n)=>((e,t,n)=
         </div>
     </div>
 
+<script>
+(function () {
+    function vaCopyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {
+                vaCopyTextFallback(text);
+            });
+            return;
+        }
+        vaCopyTextFallback(text);
+    }
+
+    function vaCopyTextFallback(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.left = '-10000px';
+        area.style.top = '0';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        try {
+            document.execCommand('copy');
+        } catch (e) {
+        }
+        document.body.removeChild(area);
+    }
+
+    function vaTextPosition(root, offset) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var count = 0;
+        var node = walker.nextNode();
+        while (node) {
+            var length = node.nodeValue.length;
+            if (offset <= count + length) {
+                return { node: node, offset: offset - count };
+            }
+            count += length;
+            node = walker.nextNode();
+        }
+        return null;
+    }
+
+    function vaAddCopyButtons(containerId) {
+        var root = document.getElementById(containerId || 'markdownContent');
+        if (!root) {
+            return;
+        }
+        var blocks = root.querySelectorAll('pre code');
+        for (var i = 0; i < blocks.length; i++) {
+            var code = blocks[i];
+            var pre = code.parentNode;
+            if (!pre || pre.tagName !== 'PRE') {
+                continue;
+            }
+            var wrapper = document.createElement('div');
+            wrapper.className = 'va-pre-wrapper';
+            pre.parentNode.insertBefore(wrapper, pre);
+            wrapper.appendChild(pre);
+            var gutter = document.createElement('div');
+            gutter.className = 'va-copy-gutter';
+            wrapper.appendChild(gutter);
+            var text = code.textContent || '';
+            var lineStart = 0;
+            while (lineStart <= text.length) {
+                var lineEnd = text.indexOf('\n', lineStart);
+                if (lineEnd === -1) {
+                    lineEnd = text.length;
+                }
+                var line = text.substring(lineStart, lineEnd).replace(/\r$/, '');
+                if (line.replace(/\s/g, '').length > 0) {
+                    var startPos = vaTextPosition(code, lineStart);
+                    var endPos = vaTextPosition(code, lineEnd);
+                    if (startPos && endPos) {
+                        var range = document.createRange();
+                        range.setStart(startPos.node, startPos.offset);
+                        range.setEnd(endPos.node, endPos.offset);
+                        var rect = range.getBoundingClientRect();
+                        if (rect && rect.height > 0) {
+                            var button = document.createElement('button');
+                            button.type = 'button';
+                            button.className = 'va-copy-step';
+                            button.title = 'Скопировать строку';
+                            button.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1"/><path d="M3 11V3a1 1 0 0 1 1-1h6"/></svg>';
+                            var wrapperRect = wrapper.getBoundingClientRect();
+                            var buttonLeft = rect.right - wrapperRect.left + 6;
+                            var maxLeft = wrapper.clientWidth - 24;
+                            if (buttonLeft > maxLeft) {
+                                buttonLeft = maxLeft;
+                            }
+                            if (buttonLeft < 0) {
+                                buttonLeft = 0;
+                            }
+                            button.style.left = buttonLeft + 'px';
+                            button.style.top = (rect.top - wrapperRect.top) + 'px';
+                            (function (copyText, btn) {
+                                var defaultHtml = btn.innerHTML;
+                                btn.addEventListener('click', function (event) {
+                                    event.preventDefault();
+                                    event.stopPropagation();
+                                    vaCopyText(copyText);
+                                    btn.innerHTML = '&#10003;';
+                                    setTimeout(function () {
+                                        btn.innerHTML = defaultHtml;
+                                    }, 900);
+                                });
+                            })(line, button);
+                            gutter.appendChild(button);
+                        }
+                    }
+                }
+                if (lineEnd >= text.length) {
+                    break;
+                }
+                lineStart = lineEnd + 1;
+            }
+        }
+    }
+
+    function vaTrimEmptyEdgeLines(text) {
+        return text
+            .replace(/^(?:[ \t]*\r?\n)+/, '')
+            .replace(/(?:\r?\n[ \t]*)+$/, '');
+    }
+
+    function vaAddCodeBlockCopyButtons(containerId, language) {
+        var root = document.getElementById(containerId || 'markdownContent');
+        if (!root) {
+            return;
+        }
+        var expectedLanguage = (language || 'gherkin').toLowerCase();
+        var blocks = root.querySelectorAll('pre code');
+        for (var i = 0; i < blocks.length; i++) {
+            var code = blocks[i];
+            var pre = code.parentNode;
+            if (!pre || pre.tagName !== 'PRE') {
+                continue;
+            }
+            var languageMatch = (code.className || '').match(/language-([^\s]+)/);
+            if (!languageMatch || languageMatch[1].toLowerCase() !== expectedLanguage) {
+                continue;
+            }
+            if (pre.querySelector('.va-copy-block')) {
+                continue;
+            }
+            pre.classList.add('va-block-copy-host');
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'va-copy-block';
+            button.title = 'Скопировать блок';
+            button.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1"/><path d="M3 11V3a1 1 0 0 1 1-1h6"/></svg>';
+            (function (copyText, btn) {
+                var defaultHtml = btn.innerHTML;
+                btn.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    vaCopyText(copyText);
+                    btn.innerHTML = '&#10003;';
+                    setTimeout(function () {
+                        btn.innerHTML = defaultHtml;
+                    }, 900);
+                });
+            })(vaTrimEmptyEdgeLines(code.textContent || ''), button);
+            pre.appendChild(button);
+        }
+    }
+
+    window.vaAddCopyButtons = vaAddCopyButtons;
+    window.vaAddCodeBlockCopyButtons = vaAddCodeBlockCopyButtons;
+})();
+</script>
+<style>
+.va-pre-wrapper{position:relative;padding-right:28px}
+.va-copy-gutter{position:absolute;top:0;left:0;right:0;height:100%;pointer-events:none}
+.va-copy-step{position:absolute;width:24px;height:22px;padding:0;border:0;background:transparent;color:#6e7781;font-size:14px;line-height:22px;cursor:pointer;pointer-events:auto;opacity:.7}
+.va-copy-step:hover{opacity:1;color:#0969da}
+.markdown-content pre.va-block-copy-host{padding-right:34px}
+.va-copy-block{position:absolute;top:6px;right:6px;width:24px;height:22px;padding:0;border:0;background:transparent;color:#6e7781;font-size:14px;line-height:22px;cursor:pointer;opacity:.7}
+.va-copy-block:hover{opacity:1;color:#0969da}
+</style>
+
+
+
+
+
 </body>
 </html>

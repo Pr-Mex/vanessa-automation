@@ -2110,6 +2110,10 @@
 	КонецЕсли;
 	ЭлементHTML = Элементы.ПолеШаговMarkdown.Документ["defaultView"];
 	ЭлементHTML.renderMarkdown(ОформитьШагиMarkdown(ТекстШагов.ПолучитьТекст()));
+	Попытка
+		ЭлементHTML.vaAddCopyButtons("markdownContent");
+	Исключение
+	КонецПопытки;
 КонецПроцедуры
 
 &НаКлиенте
