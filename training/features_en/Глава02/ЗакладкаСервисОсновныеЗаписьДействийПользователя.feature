@@ -16,28 +16,28 @@
 		И Пауза 1
 		И я делаю подсветку нескольких элементов VA с их заголовком "User actions recording settings" UI Automation
 			| 'Name'                                               |
-			| 'ИскатьЭлементыФормыПоИмени'                        |
+			| 'СпособПоискаЭлементовФормы'                        |
 			| 'ПоказыватьОкноОстановкиЗаписиДействийПользователя' |
 			| 'УбиратьПробелПередЗвездочкойВЗаголовкеОкна'        |
 
-* The first checkbox defines which steps will be generated based on the result of recording user actions.
+* Choose how recorded steps find form elements.
 		И я делаю подсветку нескольких элементов VA с их заголовком "How to search for form elements in steps" UI Automation
 			| 'Name'                                               |
-			| 'ИскатьЭлементыФормыПоИмени'                        |
-* If the checkbox is set, then when there is a choice, create a step searching for an element by header or by name, a choice of search by name will be made.
-* A significant point. Element search by name is more reliable in most cases.
-* If the checkbox is removed, there will be an attempt to generate a step that searches for a form element by header.
+			| 'СпособПоискаЭлементовФормы'                        |
+* By title uses the text displayed on the form.
+* If a title is missing or duplicated, Vanessa Automation uses the internal name.
+* By name uses internal element names directly.
 		И я делаю подсветку нескольких элементов VA с их заголовком "How to search for form elements in steps" UI Automation
 			| 'Name'                                               |
-			| 'ИскатьЭлементыФормыПоИмени'                        |
-* A significant point. If the checkbox is unchecked, a searching for a form element by name step can still be generated, because there may be several elements with the same title in the form.
-* And then the search by title might work incorrectly.
-* Thus, it is recommended to leave this checkbox enabled.
+			| 'СпособПоискаЭлементовФормы'                        |
+* By selector includes parent groups and pages in the path.
+* This distinguishes buttons with the same name in different sections of the home page.
+* Copy the full path of a selected element from the form explorer.
 		И я делаю подсветку нескольких элементов VA с их заголовком "How to search for form elements in steps" UI Automation
 			| 'Name'                                               |
-			| 'ИскатьЭлементыФормыПоИмени'                        |
+			| 'СпособПоискаЭлементовФормы'                        |
 
-* The second checkbox defines if a special window will be shown at the top of the screen while recording user actions.
+* The next checkbox defines if a special window will be shown at the top of the screen while recording user actions.
 		И я делаю подсветку нескольких элементов VA с их заголовком "Show recording termination window" UI Automation
 			| 'Name'                                               |
 			| 'ПоказыватьОкноОстановкиЗаписиДействийПользователя' |
@@ -48,7 +48,7 @@
 			| 'Name'                                               |
 			| 'ПоказыватьОкноОстановкиЗаписиДействийПользователя' |
 
-* The third checkbox defines if the space before the star in the window title is removed while recording user actions.
+* The last checkbox defines if the space before the star in the window title is removed while recording user actions.
 		И я делаю подсветку нескольких элементов VA с их заголовком "Remove space before the star in the window title" UI Automation
 			| 'Name'                                               |
 			| 'УбиратьПробелПередЗвездочкойВЗаголовкеОкна'        |
