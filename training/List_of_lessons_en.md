@@ -149,6 +149,7 @@
 
 ### Chapter 5. Form explorer
    * How the form researcher works. ![](mortarboard.png)[Запустить урок](КакРаботаетИсследовательФормы)
+   * How the UI Automation explorer works. ![](mortarboard.png)[Запустить урок](КакРаботаетИсследовательUIAutomation)
 
 ### Chapter 6. Variables.
    1. Simple variables.
