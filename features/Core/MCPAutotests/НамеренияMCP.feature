@@ -157,6 +157,12 @@
 		Тогда MCP-инструмент вернул намерение "va.state.read"
 		И MCP-инструмент не выполнял реальных действий
 
+@tool:open_step_comparison
+	Сценарий: open_step_comparison сообщает намерение
+		Когда я вызываю MCP-инструмент "open_step_comparison" в режиме "Намерение"
+		Тогда MCP-инструмент вернул намерение "va.comparison.open"
+		И MCP-инструмент не выполнял реальных действий
+
 @tool:get_window_list_os
 	Сценарий: get_window_list_os сообщает намерение
 		Когда я вызываю MCP-инструмент "get_window_list_os" в режиме "Намерение"

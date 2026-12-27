@@ -383,3 +383,35 @@
 			| reset_baseline | maybe |
 		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
 		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "reset_baseline"
+
+	@mcp-validation
+	Сценарий: open_step_comparison требует runId
+		Когда я вызываю MCP-инструмент "open_step_comparison" в режиме "Проверка"
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "runId"
+
+	@mcp-validation
+	Сценарий: open_step_comparison требует stepId
+		Когда я вызываю MCP-инструмент "open_step_comparison" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| runId | __unknown_run__ |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "stepId"
+
+	@mcp-validation
+	Сценарий: open_step_comparison отвергает нечисловой stepId
+		Когда я вызываю MCP-инструмент "open_step_comparison" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| runId | __unknown_run__ |
+			| stepId | abc |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "stepId"
+
+	@mcp-validation
+	Сценарий: open_step_comparison принимает строковый stepId и проверяет прогон
+		Когда я вызываю MCP-инструмент "open_step_comparison" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| runId | __unknown_run__ |
+			| stepId | 123 |
+		Тогда MCP-инструмент вернул ошибку "ACTION_FAILED"
+		И MCP-инструмент вернул ошибку "ACTION_FAILED" с текстом, содержащим "не совпадает"
