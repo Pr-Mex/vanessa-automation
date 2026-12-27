@@ -2112,11 +2112,23 @@
 										<CommandName>Form.Command.VanessaEditorПоказыватьРазличияВРедактореОтдельно</CommandName>
 										<ExtendedTooltip name="VanessaEditorПоказыватьРазличияВРедактореОтдельноРасширеннаяПодсказка" id="2849"/>
 									</Button>
+									<Button name="VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоЗаголовку" id="4775">
+										<Type>CommandBarButton</Type>
+										<Check>true</Check>
+										<CommandName>Form.Command.VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоЗаголовку</CommandName>
+										<ExtendedTooltip name="VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоЗаголовкуРасширеннаяПодсказка" id="4776"/>
+									</Button>
 									<Button name="VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоИмени" id="3865">
 										<Type>CommandBarButton</Type>
 										<Check>true</Check>
 										<CommandName>Form.Command.VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоИмени</CommandName>
 										<ExtendedTooltip name="VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоИмениРасширеннаяПодсказка" id="3866"/>
+									</Button>
+									<Button name="VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоСелектору" id="4777">
+										<Type>CommandBarButton</Type>
+										<Check>true</Check>
+										<CommandName>Form.Command.VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоСелектору</CommandName>
+										<ExtendedTooltip name="VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоСелекторуРасширеннаяПодсказка" id="4778"/>
 									</Button>
 									<ButtonGroup name="ГруппаVanessaEditorВидимостьКнопокПанелиРедактора" id="2846">
 										<Title>
@@ -14227,6 +14239,7 @@ Inställningen tillämpas endast om feature-filer laddas från katalogen.</v8:co
 																</CheckBoxField>
 																<CheckBoxField name="ИскатьЭлементыФормыПоИмени" id="1824">
 																	<DataPath>Объект.ИскатьЭлементыФормыПоИмени</DataPath>
+																	<Visible>false</Visible>
 																	<Title>
 																		<v8:item>
 																			<v8:lang>ru</v8:lang>
@@ -14268,10 +14281,113 @@ Inställningen tillämpas endast om feature-filer laddas från katalogen.</v8:co
 																			</v8:item>
 																		</Title>
 																	</ExtendedTooltip>
-																	<Events>
-																		<Event name="OnChange">ИскатьЭлементыФормыПоИмениПриИзменении</Event>
-																	</Events>
 																</CheckBoxField>
+																<RadioButtonField name="СпособПоискаЭлементовФормы" id="4772">
+																	<DataPath>Объект.СпособПоискаЭлементовФормы</DataPath>
+																	<Title>
+																		<v8:item>
+																			<v8:lang>ru</v8:lang>
+																			<v8:content>Поиск элементов при записи действий</v8:content>
+																		</v8:item>
+																		<v8:item>
+																			<v8:lang>en</v8:lang>
+																			<v8:content>Find form elements when recording actions</v8:content>
+																		</v8:item>
+																		<v8:item>
+																			<v8:lang>sv</v8:lang>
+																			<v8:content>Sök efter formulärelement vid inspelning</v8:content>
+																		</v8:item>
+																	</Title>
+																	<TitleLocation>Top</TitleLocation>
+																	<ToolTipRepresentation>ShowBottom</ToolTipRepresentation>
+																	<RadioButtonType>Auto</RadioButtonType>
+																	<ColumnsCount>3</ColumnsCount>
+																	<ChoiceList>
+																		<xr:Item>
+																			<xr:Presentation/>
+																			<xr:CheckState>0</xr:CheckState>
+																			<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																				<Presentation>
+																					<v8:item>
+																						<v8:lang>ru</v8:lang>
+																						<v8:content>По заголовку</v8:content>
+																					</v8:item>
+																					<v8:item>
+																						<v8:lang>en</v8:lang>
+																						<v8:content>By title</v8:content>
+																					</v8:item>
+																					<v8:item>
+																						<v8:lang>sv</v8:lang>
+																						<v8:content>Efter rubrik</v8:content>
+																					</v8:item>
+																				</Presentation>
+																				<Value xsi:type="xs:string">Title</Value>
+																			</xr:Value>
+																		</xr:Item>
+																		<xr:Item>
+																			<xr:Presentation/>
+																			<xr:CheckState>0</xr:CheckState>
+																			<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																				<Presentation>
+																					<v8:item>
+																						<v8:lang>ru</v8:lang>
+																						<v8:content>По имени</v8:content>
+																					</v8:item>
+																					<v8:item>
+																						<v8:lang>en</v8:lang>
+																						<v8:content>By name</v8:content>
+																					</v8:item>
+																					<v8:item>
+																						<v8:lang>sv</v8:lang>
+																						<v8:content>Efter namn</v8:content>
+																					</v8:item>
+																				</Presentation>
+																				<Value xsi:type="xs:string">Name</Value>
+																			</xr:Value>
+																		</xr:Item>
+																		<xr:Item>
+																			<xr:Presentation/>
+																			<xr:CheckState>0</xr:CheckState>
+																			<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																				<Presentation>
+																					<v8:item>
+																						<v8:lang>ru</v8:lang>
+																						<v8:content>По селектору</v8:content>
+																					</v8:item>
+																					<v8:item>
+																						<v8:lang>en</v8:lang>
+																						<v8:content>By selector</v8:content>
+																					</v8:item>
+																					<v8:item>
+																						<v8:lang>sv</v8:lang>
+																						<v8:content>Efter selektor</v8:content>
+																					</v8:item>
+																				</Presentation>
+																				<Value xsi:type="xs:string">Selector</Value>
+																			</xr:Value>
+																		</xr:Item>
+																	</ChoiceList>
+																	<ContextMenu name="СпособПоискаЭлементовФормыКонтекстноеМеню" id="4773"/>
+																	<ExtendedTooltip name="СпособПоискаЭлементовФормыРасширеннаяПодсказка" id="4774">
+																		<Title>
+																			<v8:item>
+																				<v8:lang>ru</v8:lang>
+																				<v8:content>По заголовку (Title) — использовать заголовок, если он уникален. По имени (Name) — записывать внутреннее имя. По селектору (Selector) — добавлять к имени путь от формы через родительские группы.</v8:content>
+																			</v8:item>
+																			<v8:item>
+																				<v8:lang>en</v8:lang>
+																				<v8:content>By title (Title) uses a unique title when possible. By name (Name) records the internal name. By selector (Selector) includes the form and parent groups in the path.</v8:content>
+																			</v8:item>
+																			<v8:item>
+																				<v8:lang>sv</v8:lang>
+																				<v8:content>Efter rubrik (Title) använder en unik rubrik om möjligt. Efter namn (Name) använder det interna namnet. Efter selektor (Selector) tar med formuläret och överordnade grupper i sökvägen.</v8:content>
+																			</v8:item>
+																		</Title>
+																	</ExtendedTooltip>
+																	<Events>
+																		<Event name="OnChange">СпособПоискаЭлементовФормыПриИзменении</Event>
+																	</Events>
+																</RadioButtonField>
 															</ChildItems>
 														</UsualGroup>
 														<UsualGroup name="ГруппаНастройкиЗаписиДействийПользователяПравыйСтолбец" id="3282">
@@ -53722,6 +53838,37 @@ Klicka på hyperlänken för mer detaljer.</v8:content>
 			</ToolTip>
 			<Action>ПоискСообщенийПользователюДляКоторыхНеУказанПеревод</Action>
 		</Command>
+		<Command name="VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоЗаголовку" id="208">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>При генерации шагов искать элементы формы по заголовку</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>When generating steps, find form elements by title</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>sv</v8:lang>
+					<v8:content>Sök efter formulärelement efter rubrik vid generering av steg</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>При генерации шагов искать элементы формы по заголовку</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>When generating steps, find form elements by title</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>sv</v8:lang>
+					<v8:content>Sök efter formulärelement efter rubrik vid generering av steg</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоЗаголовку</Action>
+		</Command>
 		<Command name="VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоИмени" id="177">
 			<Title>
 				<v8:item>
@@ -53740,7 +53887,7 @@ Klicka på hyperlänken för mer detaljer.</v8:content>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Показывать различия в редакторе отдельно</v8:content>
+					<v8:content>При генерации шагов искать элементы формы по имени</v8:content>
 				</v8:item>
 				<v8:item>
 					<v8:lang>en</v8:lang>
@@ -53752,6 +53899,37 @@ Klicka på hyperlänken för mer detaljer.</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоИмени</Action>
+		</Command>
+		<Command name="VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоСелектору" id="209">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>При генерации шагов искать элементы формы по селектору</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>When generating steps, find form elements by selector</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>sv</v8:lang>
+					<v8:content>Sök efter formulärelement efter selektor vid generering av steg</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>При генерации шагов искать элементы формы по селектору</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>When generating steps, find form elements by selector</v8:content>
+				</v8:item>
+				<v8:item>
+					<v8:lang>sv</v8:lang>
+					<v8:content>Sök efter formulärelement efter selektor vid generering av steg</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>VanessaEditorПриГенерацииШаговИскатьЭлементыФормыПоСелектору</Action>
 		</Command>
 		<Command name="VanessaEditorПоказатьКраткуюИнформациюОШаге" id="178">
 			<Title>
