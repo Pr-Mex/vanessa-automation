@@ -296,3 +296,90 @@
 			| maxContentBytes | 2000000 |
 		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
 		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "1048576"
+
+	@mcp-validation
+	Сценарий: get_form_analysis отвергает неизвестный result_mode
+		Когда я вызываю MCP-инструмент "get_form_analysis" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| format | elements |
+			| result_mode | __unknown__ |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "result_mode"
+
+	@mcp-validation
+	Сценарий: get_form_analysis требует format=elements для changes
+		Когда я вызываю MCP-инструмент "get_form_analysis" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| format | full |
+			| result_mode | changes |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "format=\'elements\'"
+
+	@mcp-validation
+	Сценарий: get_form_analysis changes несовместим с only_visible
+		Когда я вызываю MCP-инструмент "get_form_analysis" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| format | elements |
+			| result_mode | changes |
+			| only_visible | true |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "only_visible"
+
+	@mcp-validation
+	Сценарий: get_form_analysis changes несовместим с max_depth
+		Когда я вызываю MCP-инструмент "get_form_analysis" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| format | elements |
+			| result_mode | changes |
+			| max_depth | 1 |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "max_depth"
+
+	@mcp-validation
+	Сценарий: get_form_analysis changes несовместим с only_group
+		Когда я вызываю MCP-инструмент "get_form_analysis" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| format | elements |
+			| result_mode | changes |
+			| only_group | Группа1 |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "only_group"
+
+	@mcp-validation
+	Сценарий: get_form_analysis changes несовместим с only_table
+		Когда я вызываю MCP-инструмент "get_form_analysis" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| format | elements |
+			| result_mode | changes |
+			| only_table | ТабличнаяЧасть1 |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "only_table"
+
+	@mcp-validation
+	Сценарий: get_form_analysis changes несовместим с include_menus
+		Когда я вызываю MCP-инструмент "get_form_analysis" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| format | elements |
+			| result_mode | changes |
+			| include_menus | true |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "include_menus"
+
+	@mcp-validation
+	Сценарий: get_form_analysis требует changes для reset_baseline
+		Когда я вызываю MCP-инструмент "get_form_analysis" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| format | elements |
+			| reset_baseline | true |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "reset_baseline"
+
+	@mcp-validation
+	Сценарий: get_form_analysis отвергает небулев reset_baseline
+		Когда я вызываю MCP-инструмент "get_form_analysis" в режиме "Проверка" с параметрами
+			| Имя | Значение |
+			| format | elements |
+			| result_mode | changes |
+			| reset_baseline | maybe |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "reset_baseline"
