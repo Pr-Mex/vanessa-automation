@@ -19,6 +19,7 @@
 		И я делаю подсветку нескольких элементов VA с их заголовком "Test client launch settings" UI Automation
 			| 'Name'                                                                           |
 			| 'ЗапускатьКлиентТестированияСМаксимизированнымОкном'                            |
+			| 'ЗапускатьКлиентТестированияВИзолированномРабочемСтоле'                         |
 			| 'МодальноеОкноПриЗапускеКлиентаТестированияЭтоОшибка'                           |
 			| 'ПовторноЗапускатьСеансКлиентаТестированияПриПодключенииЕслиНеНайденЕгоПроцесс' |
 			| 'ОпределятьРеальныйПортНаКоторомЗапустилсяКлиентТестирования'                   |
@@ -36,6 +37,11 @@
 		И я делаю подсветку нескольких элементов VA с их заголовком "Expand window to full screen" UI Automation
 			| 'Name'                                                                           |
 			| 'ЗапускатьКлиентТестированияСМаксимизированнымОкном'                            |
+
+* This flag starts the test client on a separate hidden Windows desktop. Client windows are invisible to the user and do not appear in Alt+Tab. UI Automation, input emulation and video recording do not work for an isolated client. An interactive Windows session and VanessaExt with isolated desktop support are required.
+		И я делаю подсветку нескольких элементов VA с их заголовком "Isolated desktop" UI Automation
+			| 'Name'                                                  |
+			| 'ЗапускатьКлиентТестированияВИзолированномРабочемСтоле' |
 
 * This checkbox determines actions in case if modal window appears when starting the test client.
 		И я делаю подсветку нескольких элементов VA с их заголовком "Action with the modal window" UI Automation
