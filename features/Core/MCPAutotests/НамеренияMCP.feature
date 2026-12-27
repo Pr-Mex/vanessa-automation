@@ -462,3 +462,23 @@
 		И в намерении MCP-инструмента поле "command" равно "Основная"
 		И MCP-инструмент не выполнял реальных действий
 
+
+@tool:manage_code_coverage_measurement
+	Сценарий: manage_code_coverage_measurement start сообщает намерение управления
+		Когда я вызываю MCP-инструмент "manage_code_coverage_measurement" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | start |
+			| mechanism | configurator |
+		Тогда MCP-инструмент вернул намерение "va.coverage.manage"
+		И в намерении MCP-инструмента поле "action" равно "start"
+		И в намерении MCP-инструмента поле "mechanism" равно "configurator"
+		И MCP-инструмент не выполнял реальных действий
+
+@tool:get_code_coverage_measurements
+	Сценарий: get_code_coverage_measurements status сообщает намерение чтения
+		Когда я вызываю MCP-инструмент "get_code_coverage_measurements" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | status |
+		Тогда MCP-инструмент вернул намерение "va.coverage.read"
+		И в намерении MCP-инструмента поле "action" равно "status"
+		И MCP-инструмент не выполнял реальных действий

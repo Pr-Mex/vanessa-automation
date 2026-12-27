@@ -209,3 +209,90 @@
 			| actions_file | features/Core/MCPAutotests/files/actions_empty_array.json |
 		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
 		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "Массив действий пуст."
+
+	@mcp-validation
+	Сценарий: manage_code_coverage_measurement требует action
+		Когда я вызываю MCP-инструмент "manage_code_coverage_measurement" в режиме "Намерение"
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "action"
+
+	@mcp-validation
+	Сценарий: manage_code_coverage_measurement отвергает неизвестное действие
+		Когда я вызываю MCP-инструмент "manage_code_coverage_measurement" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | __unknown__ |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "start, finish"
+
+	@mcp-validation
+	Сценарий: manage_code_coverage_measurement отвергает неизвестный mechanism
+		Когда я вызываю MCP-инструмент "manage_code_coverage_measurement" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | start |
+			| mechanism | __unknown__ |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "mechanism"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "testclient, configurator"
+
+	@mcp-validation
+	Сценарий: manage_code_coverage_measurement отвергает неизвестный resultFormat
+		Когда я вызываю MCP-инструмент "manage_code_coverage_measurement" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | start |
+			| resultFormat | __unknown__ |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "resultFormat"
+
+	@mcp-validation
+	Сценарий: manage_code_coverage_measurement отвергает небулев force
+		Когда я вызываю MCP-инструмент "manage_code_coverage_measurement" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | finish |
+			| force | maybe |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "булево значение"
+
+	@mcp-validation
+	Сценарий: get_code_coverage_measurements отвергает неизвестное действие
+		Когда я вызываю MCP-инструмент "get_code_coverage_measurements" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | __unknown__ |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "status, list, get"
+
+	@mcp-validation
+	Сценарий: get_code_coverage_measurements требует measurementId для get
+		Когда я вызываю MCP-инструмент "get_code_coverage_measurements" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | get |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "measurementId"
+
+	@mcp-validation
+	Сценарий: get_code_coverage_measurements отвергает нечисловой limit
+		Когда я вызываю MCP-инструмент "get_code_coverage_measurements" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | list |
+			| limit | abc |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "Параметр limit"
+
+	@mcp-validation
+	Сценарий: get_code_coverage_measurements отвергает нулевой maxContentBytes
+		Когда я вызываю MCP-инструмент "get_code_coverage_measurements" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | get |
+			| measurementId | MCP_TEST |
+			| maxContentBytes | 0 |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "положительным"
+
+	@mcp-validation
+	Сценарий: get_code_coverage_measurements отвергает слишком большой maxContentBytes
+		Когда я вызываю MCP-инструмент "get_code_coverage_measurements" в режиме "Намерение" с параметрами
+			| Имя | Значение |
+			| action | get |
+			| measurementId | MCP_TEST |
+			| maxContentBytes | 2000000 |
+		Тогда MCP-инструмент вернул ошибку "INVALID_PARAMS"
+		И MCP-инструмент вернул ошибку "INVALID_PARAMS" с текстом, содержащим "1048576"
